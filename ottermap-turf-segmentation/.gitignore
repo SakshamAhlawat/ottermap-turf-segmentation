@@ -1,0 +1,69 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyo
+.Python
+*.egg-info/
+dist/
+build/
+.eggs/
+*.egg
+pip-wheel-metadata/
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb
+
+# Large data files (do not commit raw imagery)
+data/raw/
+data/tiles/
+data/processed/
+*.tiff
+*.tif
+*.geotiff
+
+# Model weights (upload separately to releases/Drive)
+checkpoints/
+*.pth
+*.pt
+*.onnx
+*.ckpt
+
+# Outputs (generated, not committed)
+outputs/
+results/train/*.jpg
+results/val/*.jpg
+
+# Keep example GeoJSON outputs (small)
+!results/
+!results/train/.gitkeep
+!results/val/.gitkeep
+!results/external/
+!outputs/geojson/
+
+# Logs
+logs/
+*.log
+wandb/
+runs/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDEs
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Secrets
+.env
+*.env

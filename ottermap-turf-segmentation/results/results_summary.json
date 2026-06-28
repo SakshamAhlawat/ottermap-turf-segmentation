@@ -1,0 +1,35 @@
+[
+  {
+    "image": 1,
+    "width": 3811,
+    "height": 3407,
+    "gsd_m": 0.114,
+    "gt_turf_ratio": 0.0909,
+    "gt_polygons": 95,
+    "pred_polygons": 89,
+    "iou": 0.8954,
+    "dice": 0.9448
+  },
+  {
+    "image": 2,
+    "width": 3889,
+    "height": 3936,
+    "gsd_m": 0.101,
+    "gt_turf_ratio": 0.4634,
+    "gt_polygons": 50,
+    "pred_polygons": 49,
+    "iou": 0.9796,
+    "dice": 0.9897
+  },
+  {
+    "image": 3,
+    "width": 5906,
+    "height": 5429,
+    "gsd_m": 0.062,
+    "gt_turf_ratio": 0.4335,
+    "gt_polygons": 16,
+    "pred_polygons": 16,
+    "iou": 0.9883,
+    "dice": 0.9941
+  }
+]

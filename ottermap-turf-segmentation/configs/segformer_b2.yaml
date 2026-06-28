@@ -1,0 +1,62 @@
+# SegFormer-B2 Configuration
+# Ottermap Turf Segmentation Challenge
+
+model:
+  backbone: "nvidia/mit-b2"                  # HuggingFace model ID
+  num_labels: 2                              # background (0) + turf (1)
+  id2label: {0: "background", 1: "turf"}
+  label2id: {"background": 0, "turf": 1}
+  pretrained: true
+  ignore_index: 255                          # pixels to ignore in loss
+
+training:
+  epochs: 50
+  batch_size: 8                              # per GPU; effective 16 with grad accumulation
+  gradient_accumulation_steps: 2
+  learning_rate: 6.0e-5
+  lr_scheduler: "cosine"
+  warmup_ratio: 0.1
+  weight_decay: 0.01
+  early_stopping_patience: 10
+  mixed_precision: true                      # bf16 on Ampere+, fp16 otherwise
+  seed: 42
+
+  # Class weighting to handle imbalance (turf < background)
+  loss: "cross_entropy"
+  class_weights: [0.4, 1.6]                 # [background, turf]
+
+data:
+  tile_size: 512
+  stride: 256                               # overlap = tile_size - stride = 256
+  val_split: 0.15                           # 15% of tiles for validation
+  test_split: 0.0                           # held-out images serve as test
+  image_3_as_test: true                     # reserve image 3 as held-out test
+
+augmentation:
+  enabled: true
+  horizontal_flip: 0.5
+  vertical_flip: 0.5
+  rotate_90: 0.5
+  random_brightness_contrast: 0.3
+  gaussian_blur: 0.2
+  hue_saturation_value: 0.2
+  coarse_dropout: 0.1
+  elastic_transform: 0.1
+  normalize:
+    mean: [0.485, 0.456, 0.406]             # ImageNet stats
+    std: [0.229, 0.224, 0.225]
+
+inference:
+  tile_size: 512
+  stride: 256
+  tta: true                                 # test-time augmentation
+  tta_flips: [horizontal, vertical]
+  confidence_threshold: 0.5
+  min_polygon_area_px: 100                  # filter tiny noise polygons
+  simplify_tolerance: 1.5                   # polygon simplification in pixels
+
+output:
+  formats: ["geojson", "png"]              # geojson = vector, png = visual overlay
+  overlay_alpha: 0.4
+  overlay_color: [0, 255, 80]              # green for turf
+  geojson_crs: "EPSG:4326"               # WGS84 output
